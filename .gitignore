@@ -1,5 +1,5 @@
 # Kết quả biên dịch
-build/
+build*/
 out/
 x64/
 Debug/

@@ -41,6 +41,15 @@ cmake --build build --config Release
 
 Chương trình là `build/thu_vien.exe`, hoặc `build/Release/thu_vien.exe` nếu dùng Visual Studio.
 
+**Nếu Windows chặn chạy file `.exe` (Smart App Control):** chạy trong Ubuntu (WSL) có sẵn `g++` và `cmake`. Mở terminal ở thư mục dự án, gõ `wsl`, rồi:
+
+```
+cmake -S . -B build-linux
+cmake --build build-linux
+./build-linux/thu_vien
+./build-linux/chay_test
+```
+
 File `.cpp` mới đặt đúng thư mục sẽ được tự biên dịch, không cần sửa `CMakeLists.txt`.
 
 ## Quy tắc làm việc
