@@ -1,0 +1,24 @@
+# Tự biên dịch, chạy chương trình và chạy test mỗi khi có người đẩy code
+name: Kiểm tra
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Cấu hình
+        run: cmake -S . -B build
+      - name: Biên dịch
+        run: cmake --build build --config Release
+      - name: Chạy thử chương trình (không có input)
+        run: '"" | & ./build/Release/thu_vien.exe'
+      - name: Chạy test
+        run: ctest --test-dir build -C Release --output-on-failure --no-tests=ignore
