@@ -10,10 +10,17 @@ else()
 endif()
 include_directories(${CMAKE_SOURCE_DIR})
 
-# File .cpp mới trong các thư mục này được tự nhận
+# Tầng DSA core và tầng lưu trữ: file .cpp mới trong hai thư mục này được tự nhận
 file(GLOB LOI CONFIGURE_DEPENDS core/*.cpp persistence/*.cpp)
+add_library(thu_vien_loi STATIC ${LOI})
+
 file(GLOB GIAO_DIEN CONFIGURE_DEPENDS presentation/*.cpp)
 file(GLOB KIEM_THU CONFIGURE_DEPENDS tests/*.cpp)
 
-add_executable(thu_vien ${GIAO_DIEN} ${LOI})   # chương trình chính
-add_executable(chay_test ${KIEM_THU} ${LOI})   # chạy test
+add_executable(thu_vien ${GIAO_DIEN})                 # chương trình chính
+add_executable(chay_test ${KIEM_THU})                 # toàn bộ test
+add_executable(sinh_du_lieu tools/sinh_du_lieu.cpp)   # tạo dữ liệu giả lập
+add_executable(do_hieu_nang tools/do_hieu_nang.cpp)   # đo hiệu năng (chạy bản Release)
+foreach(t thu_vien chay_test sinh_du_lieu do_hieu_nang)
+  target_link_libraries(${t} thu_vien_loi)
+endforeach()
