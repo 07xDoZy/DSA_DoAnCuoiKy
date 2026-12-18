@@ -28,9 +28,9 @@ Cặp yêu cầu xung đột: **MC1 và YC5** (giải thích trong `core/quan_ta
 
 | | Họ tên | MSSV |
 |---|---|---|
-| TV1 | | |
+| TV1 | Nguyễn Thị Ngọc Nhung | 25162089 |
 | TV2 | Đoàn Thanh Kiều | 25162067 |
-| TV3 | Nguyễn Thị Ngọc Nhung | 25162089 |
+| TV3 | Trần Hương Giang | 25162025 |
 | TV4 | Nguyễn Phước Lộc | 25162077 |
 | TV5 | Hồ Ngọc Thảo Nguyên | 25162085 |
 
