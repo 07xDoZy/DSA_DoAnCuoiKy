@@ -1,9 +1,10 @@
-// Menu dòng lệnh: chỉ đọc input, gọi core và in kết quả.
+// Menu dòng lệnh (TV4): chỉ đọc input, gọi ThuVien và in kết quả.
 #pragma once
 
 #include <iosfwd>
+#include <string>
 
-class DanhSachGanDay;
+class ThuVien;
 
-// Chạy đến khi người dùng chọn 0 hoặc hết input.
-void chay_menu(std::istream& vao, std::ostream& ra, DanhSachGanDay& gan_day);
+// Chạy đến khi người dùng chọn 0 hoặc hết input. Chọn 0 thì lưu vào thu_muc.
+void chay_menu(std::istream& vao, std::ostream& ra, ThuVien& tv, const std::string& thu_muc);
