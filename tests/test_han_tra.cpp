@@ -5,7 +5,9 @@
 #include <vector>
 
 #include "core/han_tra.h"
+#include "core/ban_ghi.h"
 #include "tests/kiem_thu.h"
+
 
 namespace {
 std::vector<std::string> ma(const std::vector<MucHanTra>& ds) {
@@ -19,9 +21,41 @@ std::vector<MucHanTra> loc(const std::vector<MucHanTra>& ds, int tu, int den) {
     std::sort(kq.begin(), kq.end(), dung_truoc);
     return kq;
 }
+void test_ngay() {
+    // doc: ngày hợp lệ
+    KIEM_TRA(ngay::doc("01/01/2026") == 20260101);
+    KIEM_TRA(ngay::doc("29/02/2024") == 20240229);
+
+    // doc: ngày không tồn tại hoặc sai định dạng thì trả về -1
+    KIEM_TRA(ngay::doc("29/02/2026") == -1);
+    KIEM_TRA(ngay::doc("30/02/2026") == -1);
+    KIEM_TRA(ngay::doc("31/04/2026") == -1);
+    KIEM_TRA(ngay::doc("32/01/2026") == -1);
+    KIEM_TRA(ngay::doc("1-1-2026") == -1);
+    KIEM_TRA(ngay::doc("") == -1);
+
+    // hop_le: năm nhuận và ngày ngoài phạm vi
+    KIEM_TRA(ngay::hop_le(20240229));
+    KIEM_TRA(ngay::hop_le(20000229));
+    KIEM_TRA(!ngay::hop_le(20260229));
+    KIEM_TRA(!ngay::hop_le(19000229));
+    KIEM_TRA(!ngay::hop_le(20261301));
+    KIEM_TRA(!ngay::hop_le(20260100));
+
+    // cong: qua tháng, qua năm, năm nhuận
+    KIEM_TRA(ngay::cong(20261231, 1) == 20270101);
+    KIEM_TRA(ngay::cong(20260228, 1) == 20260301);
+    KIEM_TRA(ngay::cong(20240228, 1) == 20240229);
+    KIEM_TRA(ngay::cong(20240229, 1) == 20240301);
+    KIEM_TRA(ngay::cong(20261218, 14) == 20270101);
+
+    // viet: có số 0 đứng đầu
+    KIEM_TRA(ngay::viet(20260305) == "05/03/2026");
+}
 }  // namespace
 
 void test_han_tra() {
+    test_ngay();
     // Sắp xếp trộn: mảng rỗng, 1 phần tử, đã sắp, ngược, ngẫu nhiên.
     std::vector<MucHanTra> rong;
     sap_xep_tron(rong);
